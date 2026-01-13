@@ -20,7 +20,17 @@
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true
+    "noUncheckedSideEffectImports": true,
+
+    "baseUrl": ".",
+    "paths": {
+      // Your client's own aliases
+      "@/*": ["./src/*"],
+
+      // Tell the client where the backend's "@/" points to
+      // This allows the client to resolve "import { t } from '@/tools/trpc/t'" inside your backend files
+      "@/*": ["../server/src/*"]
+    }
   },
   "include": ["src"]
 }
