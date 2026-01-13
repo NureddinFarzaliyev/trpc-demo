@@ -1,8 +1,10 @@
 import {
   createProduct,
+  deleteProduct,
   getAllProducts,
 } from "@/features/products/products.service";
-import { publicProcedure, router } from "@/tools/trpc/t";
+import { adminProcedure } from "@/middlewares/isAdmin.middleware";
+import { publicProcedure, router } from "@/trpc/t";
 import z from "zod";
 
 export const productsRouter = router({
@@ -10,7 +12,8 @@ export const productsRouter = router({
   create: publicProcedure
     .input(z.string())
     .output(z.string())
-    .mutation((req) => {
-      return createProduct(req.input);
-    }),
+    .mutation((req) => createProduct(req.input)),
+  delete: adminProcedure
+    .input(z.string())
+    .mutation((req) => deleteProduct(req.input, req.ctx.user.id)),
 });

@@ -15,6 +15,9 @@ async function main() {
 
   const newProduct = await client.products.create.mutate("Product 1");
   console.log(newProduct);
+
+  const deletedProduct = await client.products.delete.mutate("1");
+  console.log(deletedProduct); // will return unauthorized unless isAdmin is true
 }
 
 main();

@@ -1,5 +1,5 @@
 {
-  "name": "fsd-backend-boilerplate",
+  "name": "trpc-demo-server",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {

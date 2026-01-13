@@ -16,3 +16,7 @@ export const getAllProducts = () => {
 export const createProduct = (name: string) => {
   return `Created Product: ${name}`;
 };
+
+export const deleteProduct = (id: string, userId: number) => {
+  return `Deleted Product with ID ${id} by user ID ${userId}`;
+};

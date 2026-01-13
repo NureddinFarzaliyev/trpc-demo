@@ -1,5 +1,5 @@
 import { productsRouter } from "@/features/products/products.router";
-import { router } from "@/tools/trpc/t";
+import { router } from "@/trpc/t";
 
 export const appRouter = router({
   products: productsRouter,
