@@ -12,3 +12,7 @@ export const getAllProducts = () => {
     },
   ];
 };
+
+export const createProduct = (name: string) => {
+  return `Created Product: ${name}`;
+};

@@ -10,8 +10,11 @@ const client = createTRPCProxyClient<AppRouter>({
 });
 
 async function main() {
-  const products = await client.products.getAllProducts.query();
+  const products = await client.products.get.query();
   console.log(products);
+
+  const newProduct = await client.products.create.mutate("Product 1");
+  console.log(newProduct);
 }
 
 main();
